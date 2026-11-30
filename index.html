@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>구름냥 벽돌깨기 🎀 Cute Brick Breaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="float-shape s1">☁️</span>
+    <span class="float-shape s2">⭐</span>
+    <span class="float-shape s3">🍓</span>
+    <span class="float-shape s4">🌸</span>
+    <span class="float-shape s5">☁️</span>
+    <span class="float-shape s6">✨</span>
+  </div>
+
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">🐱</span>
+        <div>
+          <h1>구름냥 벽돌깨기</h1>
+          <p class="subtitle">말랑말랑 디저트 &amp; 아이템 브레이커</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="soundBtn" class="pill-btn" type="button" aria-label="효과음 켜기/끄기">
+          <span id="soundIcon">🔊</span> <span id="soundLabel">소리 켜짐</span>
+        </button>
+        <button id="pauseBtn" class="pill-btn" type="button" aria-label="일시정지">
+          ⏸️ 일시정지
+        </button>
+        <button id="restartBtn" class="pill-btn accent" type="button" aria-label="다시 시작">
+          🔄 새로고침
+        </button>
+      </div>
+    </header>
+
+    <section class="hud-row" aria-label="게임 상태">
+      <div class="hud-card">
+        <span class="hud-label">STAGE</span>
+        <strong id="stageValue" class="hud-value">1 / 5</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">SCORE</span>
+        <strong id="scoreValue" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">BEST</span>
+        <strong id="bestValue" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card hearts-card">
+        <span class="hud-label">LIFE</span>
+        <strong id="livesValue" class="hud-value">💖💖💖</strong>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="760" height="540"></canvas>
+
+        <!-- Active buff pills -->
+        <div id="activeBuffs" class="active-buffs" aria-live="polite"></div>
+
+        <!-- Overlay for Start / Pause / Stage Clear / Game Over -->
+        <div id="overlay" class="overlay visible">
+          <div class="overlay-card">
+            <div id="overlayMascot" class="overlay-mascot">(=^･ω･^=)</div>
+            <h2 id="overlayTitle">구름냥 벽돌깨기</h2>
+            <p id="overlayDesc">
+              마우스, 터치 또는 방향키(← →)로 구름냥 패들을 움직여<br />
+              알록달록 디저트 벽돌을 모두 깨뜨려 보세요!<br />
+              떨어지는 <strong>반짝 아이템</strong>도 꼭 받아보세요 ✨
+            </p>
+            <div id="overlayStats" class="overlay-stats hidden"></div>
+            <button id="overlayBtn" class="start-btn" type="button">
+              🍓 게임 시작하기!
+            </button>
+            <p class="overlay-hint">스페이스바(Space) 또는 화면 클릭으로 공 발사</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="item-guide" aria-label="아이템 안내">
+        <h2>🎁 반짝 아이템 도감</h2>
+        <ul class="item-list">
+          <li><span class="item-dot" style="--c:#ff8fab;">📏</span><div><strong>왕패들</strong><small>패들이 넓어져요 (12초)</small></div></li>
+          <li><span class="item-dot" style="--c:#7bdff2;">✨</span><div><strong>멀티볼 ×3</strong><small>공이 최대 3개로 늘어나요!</small></div></li>
+          <li><span class="item-dot" style="--c:#ff9f68;">🔥</span><div><strong>불꽃볼</strong><small>벽돌을 뚫고 직진해요 (8초)</small></div></li>
+          <li><span class="item-dot" style="--c:#c77dff;">🔫</span><div><strong>하트 레이저</strong><small>하트 빔을 팡팡 발사해요 (10초)</small></div></li>
+          <li><span class="item-dot" style="--c:#80ed99;">🐢</span><div><strong>느림보</strong><small>공 속도가 부드러워져요 (10초)</small></div></li>
+          <li><span class="item-dot" style="--c:#ffd166;">🧲</span><div><strong>자석 패들</strong><small>공을 붙잡아 조준 발사 (12초)</small></div></li>
+          <li><span class="item-dot" style="--c:#f7a1c4;">💖</span><div><strong>하트 +1</strong><small>생명이 1개 늘어나요 (최대 5)</small></div></li>
+          <li><span class="item-dot" style="--c:#a0c4ff;">🌟</span><div><strong>점수 2배</strong><small>점수가 2배로 쑥쑥! (10초)</small></div></li>
+        </ul>
+        <div class="tip-box">
+          <strong>조작 방법</strong>
+          <span>🖱️ 마우스 이동 / 📱 터치 드래그</span>
+          <span>⌨️ ← → 이동 / Space 발사 · P 정지</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
